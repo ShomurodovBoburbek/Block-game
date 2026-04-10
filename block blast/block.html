@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Block Blast</title>
+    <link rel="stylesheet" href="blocl.css">
+</head>
+<body>
+    <div id="game-container">
+        <header class="glass-panel">
+            <div class="score-box">
+                <span class="label">SCORE</span>
+                <span id="score" class="value">0</span>
+            </div>
+            <div class="score-box high-score">
+                <span class="label">HIGH SCORE</span>
+                <span id="high-score" class="value">0</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button id="theme-btn" class="glass-btn" title="Change Theme">🎨 THEMES</button>
+                <button id="sound-btn" class="glass-btn" title="Toggle Sound">🔊</button>
+            </div>
+        </header>
+
+        <main id="board-area">
+            <div id="grid" class="glass-panel"></div>
+        </main>
+
+        <footer id="dock-area" class="glass-panel">
+            <div id="dock"></div>
+            <button id="restart-btn" class="glass-btn primary">RESTART</button>
+        </footer>
+
+        <div id="game-over-screen" class="hidden glass-panel">
+            <h2>GAME OVER</h2>
+            <p>Final Score: <span id="final-score"></span></p>
+            <button id="play-again-btn" class="glass-btn primary">PLAY AGAIN</button>
+        </div>
+        
+        <div id="theme-modal" class="hidden glass-panel" style="position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; z-index: 2000; display: flex; flex-direction: column; padding: 20px; background: rgba(10, 10, 20, 0.95); overflow: hidden;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Select Theme</h2>
+                <button id="close-theme-btn" class="glass-btn">❌</button>
+            </div>
+            <div id="theme-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; overflow-y: auto; padding-bottom: 20px; align-content: start;"></div>
+        </div>
+        
+        <div id="combo-container"></div>
+    </div>
+    
+    <script src="themes.js"></script>
+    <script src="block.js"></script>
+</body>
+</html>
